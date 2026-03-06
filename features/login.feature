@@ -6,5 +6,5 @@ Feature: User Login Functionality
     Then I should see a welcome home screen
 
     Examples:
-      | email            | password       |
-      | test@example.com | SuperSecret123 |
+      | email            | password   |
+      | test@example.com | Secret12   |

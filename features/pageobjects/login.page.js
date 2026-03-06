@@ -1,34 +1,22 @@
 const Page = require('./page');
 
-/**
- * sub page containing specific selectors and methods for a specific page
- */
 class LoginPage extends Page {
-    /**
-     * define selectors using getter methods
-     */
     get inputUsername() {
-        // Se sugiere el uso de UiAutomator/accessibility id dependiendo de la inspección.
-        // Ejemplos comunes: ~email, //*[@resource-id="...email"], etc.
-        return $('//android.widget.EditText[@resource-id="email" or contains(@text, "Email") or contains(@text, "email")]');
+        return $$('//android.widget.EditText')[0];
     }
 
     get inputPassword() {
-        return $('//android.widget.EditText[@resource-id="password" or contains(@text, "Password") or contains(@text, "password")]');
+        return $$('//android.widget.EditText')[1];
     }
 
     get btnSubmit() {
-        return $('//android.widget.Button[@content-desc="Login" or @text="Login" or contains(@text, "LOGIN") or contains(@text, "SIGN IN")]');
+        return $('//android.widget.Button');
     }
 
     get lnkRegister() {
-        return $('//android.widget.TextView[@content-desc="Register" or @text="Register" or contains(@text, "Create Account") or contains(@text, "REGISTER")]');
+        return $('//android.widget.TextView[contains(@text, "egister") or contains(@text, "egistrar") or contains(@text, "ccount") or contains(@text, "crear")]');
     }
 
-    /**
-     * a method to encapsule automation code to interact with the page
-     * e.g. to login using username and password
-     */
     async login(username, password) {
         await this.sendKeys(await this.inputUsername, username);
         await this.sendKeys(await this.inputPassword, password);

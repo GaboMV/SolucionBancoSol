@@ -1,4 +1,6 @@
 const path = require('path');
+process.env.ANDROID_HOME = 'C:\\Users\\Gabo\\AppData\\Local\\Android\\Sdk';
+
 
 exports.config = {
     // Runner Configuration
@@ -15,14 +17,13 @@ exports.config = {
     maxInstances: 1,
     capabilities: [{
         platformName: 'Android',
-        'appium:deviceName': 'Android Emulator', 
+        'appium:deviceName': 'Android Emulator',
         'appium:automationName': 'UiAutomator2',
-        // Asegúrate que esta ruta relative coincida con el path donde está MaterialLoginExample.apk
         'appium:app': path.join(process.cwd(), '..', 'MaterialLoginExample.apk'),
-        'appium:appWaitActivity': '*', 
+        'appium:appWaitActivity': '*',
         'appium:autoGrantPermissions': true,
-        'appium:noReset': false,
-        'appium:fullReset': true,
+        'appium:noReset': true,
+        'appium:fullReset': false,
     }],
 
     // Test Configurations
@@ -30,7 +31,7 @@ exports.config = {
     bail: 0,
     waitforTimeout: 15000,
     connectionRetryTimeout: 120000,
-    connectionRetryCount: 3,
+    connectionRetryCount: 0,
     services: [
         ['appium', {
             command: 'appium',

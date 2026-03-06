@@ -1,33 +1,41 @@
 const Page = require('./page');
 
 class RegisterPage extends Page {
+    get inputName() {
+        return $$('//android.widget.EditText')[0];
+    }
 
-    get inputUsername() {
-        return $('//android.widget.EditText[@resource-id="email" or contains(@text, "Email") or contains(@text, "email")]');
+    get inputAddress() {
+        return $$('//android.widget.EditText')[1];
+    }
+
+    get inputEmail() {
+        return $$('//android.widget.EditText')[2];
+    }
+
+    get inputMobile() {
+        return $$('//android.widget.EditText')[3];
     }
 
     get inputPassword() {
-        return $('//android.widget.EditText[@resource-id="password" or contains(@text, "Password") or contains(@text, "password")]');
+        return $$('//android.widget.EditText')[4];
     }
 
     get inputConfirmPassword() {
-        // Algunos forms de registro tienen confirmar password
-        return $('//android.widget.EditText[contains(@text, "Confirm") or contains(@text, "confirm")]');
+        return $$('//android.widget.EditText')[5];
     }
 
     get btnRegister() {
-        return $('//android.widget.Button[@content-desc="Register" or @text="Register" or contains(@text, "REGISTER") or contains(@text, "SIGN UP")]');
+        return $('//android.widget.Button');
     }
 
-    async register(username, password) {
-        await this.sendKeys(await this.inputUsername, username);
+    async register(name, address, email, mobile, password) {
+        await this.sendKeys(await this.inputName, name);
+        await this.sendKeys(await this.inputAddress, address);
+        await this.sendKeys(await this.inputEmail, email);
+        await this.sendKeys(await this.inputMobile, mobile);
         await this.sendKeys(await this.inputPassword, password);
-
-        // Si existe el campo confirmar password (intenta ubicarlo, este condicional evita fallos abruptos)
-        const confirmPw = await this.inputConfirmPassword;
-        if (await confirmPw.isExisting()) {
-            await this.sendKeys(confirmPw, password);
-        }
+        await this.sendKeys(await this.inputConfirmPassword, password);
 
         await this.clickElement(await this.btnRegister);
     }
